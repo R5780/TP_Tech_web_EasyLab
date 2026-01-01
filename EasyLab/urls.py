@@ -21,6 +21,10 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('', include('home.urls')),            # page d’accueil
-    path('accounts/', include('accounts.urls')),  # signup, login…
+    path('accounts/', include('EasyLab.accounts.urls')),  # signup, login…
+    path('accounts/', include('django.contrib.auth.urls')),
     path('labs/', include('Laboratories.urls')),
+   path("labs/", include("Laboratories.urls")), # ← cette ligne est essentielle 
+    path("appointments/", include("appointments.urls")),
+
 ]

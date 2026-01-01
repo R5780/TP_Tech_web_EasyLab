@@ -1,0 +1,11 @@
+{% extends "accounts/base.html" %}
+{% block content %}
+<h2>Mes rendez-vous</h2>
+<ul>
+  {% for appt in appointments %}
+    <li>{{ appt.date }} {{ appt.time }} – {{ appt.laboratory.name }} ({{ appt.service.name }}) – {{ appt.status }}</li>
+  {% empty %}
+    <li>Aucun rendez-vous.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

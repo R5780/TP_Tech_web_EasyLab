@@ -1,0 +1,55 @@
+{% load widget_tweaks %}
+
+{% if form.non_field_errors %}
+<div class="alert alert-danger" role="alert">
+    {% for error in form.non_field_errors %}
+        <p {% if forloop.last %}class="mb-0"{% endif %}>{{ error }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% for field in form %}
+  <div class="form-group" id="field-{{ field.name }}">
+    {{ field.label_tag }}
+
+    {% if form.is_bound %}
+      {% if field.errors %}
+        {% render_field field class="form-control is-invalid" %}
+        {% for error in field.errors %}
+          <div class="invalid-feedback">{{ error }}</div>
+        {% endfor %}
+      {% else %}
+        {% render_field field class="form-control is-valid" %}
+      {% endif %}
+    {% else %}
+      {% render_field field class="form-control" %}
+    {% endif %}
+
+    {% if field.help_text %}
+      <small class="form-text text-muted">{{ field.help_text }}</small>
+    {% endif %}
+  </div>
+{% endfor %}
+
+<script>
+  const roleField = document.querySelector('[name="role"]');
+const labFields = [
+  "lab_name", "lab_city", "lab_address", "lab_phone", "lab_opening_hours",
+  "lab_latitude", "lab_longitude"
+];
+
+function toggleLabFields() {
+  labFields.forEach(name => {
+    const fieldDiv = document.getElementById("field-" + name);
+    if (fieldDiv) {
+      fieldDiv.style.display = (roleField.value === "laboratory") ? "block" : "none";
+    }
+  });
+}
+
+if (roleField) {
+  toggleLabFields(); // initial
+  roleField.addEventListener("change", toggleLabFields);
+}
+
+</script>

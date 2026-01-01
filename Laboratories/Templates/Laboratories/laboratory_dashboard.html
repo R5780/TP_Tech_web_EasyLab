@@ -1,0 +1,19 @@
+<table>
+  <tr>
+    <th>Analyse</th>
+    <th>Prix</th>
+    <th>Actions</th>
+  </tr>
+  {% for item in services %}
+  <tr>
+    <td>{{ item.service.name }}</td>
+    <td>{{ item.prix }} DA</td>
+    <td>
+      <a href="{% url 'edit_service' item.pk %}">Modifier</a> |
+      <a href="{% url 'delete_service' item.pk %}">Supprimer</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="3">Aucun service enregistré.</td></tr>
+  {% endfor %}
+</table>
